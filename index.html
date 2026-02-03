@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Isha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:22px;
+  text-align:center;
+  width:90%;
+  max-width:360px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  position:relative;
+  z-index:10;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ff3366;
+  font-size:30px;
+}
+
+.name{
+  font-size:26px;
+  color:#ff1f5a;
+  margin-bottom:15px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 5px #ff5c8a; }
+  to{ text-shadow:0 0 20px #ff003c; }
+}
+
+p{
+  color:#444;
+  margin-bottom:25px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+#yes{
+  padding:16px 40px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff0066,#ff9a00,#ff0066);
+  color:white;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+  box-shadow:0 12px 25px rgba(255,0,102,0.5);
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+#no{
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:#ddd;
+  color:#888;
+  cursor:not-allowed;
+}
+
+.result{
+  display:none;
+  margin-top:20px;
+  font-size:20px;
+  color:#ff3366;
+  font-weight:600;
+}
+
+/* Hearts */
+.heart, .rose, .firework{
+  position:absolute;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+.heart{ font-size:20px; }
+.rose{ font-size:22px; }
+.firework{ font-size:18px; }
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will You Be My Valentine?</h1>
+  <div class="name">Isha ❤️</div>
+  <p>From the moment I saw you, my heart already chose.</p>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no" disabled>NO</button>
+  </div>
+
+  <div class="result" id="result">
+    I knew it 🥹💞<br>
+    Happy Valentine’s Day, Isha 🌹
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+
+let musicStarted = false;
+
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  yesBtn.style.display = "none";
+
+  // ✅ GUARANTEED MUSIC PLAY
+  if (!musicStarted) {
+    const song = new Audio(
+      "https://cdn.pixabay.com/download/audio/2022/02/23/audio_47d7b9c1f6.mp3"
+    );
+    song.volume = 0.9;
+    song.loop = true;
+    song.play();
+    musicStarted = true;
+  }
+
+  createEffects();
+});
+
+function createEffects(){
+  for(let i=0;i<50;i++){
+    createItem("❤️","heart");
+    createItem("🌹","rose");
+    createItem("✨","firework");
+  }
+}
+
+function createItem(symbol, className){
+  const el=document.createElement("div");
+  el.className=className;
+  el.innerHTML=symbol;
+  el.style.left=Math.random()*100+"vw";
+  el.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),7000);
+}
+</script>
+
+</body>
+</html>
